@@ -1,0 +1,192 @@
+2025-04-12 15:44:02 -  GET / HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - valid
+2025-04-12 15:44:29 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-04-12 15:52:16 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-04-30 16:42:48 - -- - malicious(signature)
+2025-04-30 16:43:10 - 99 - valid
+2025-04-30 18:00:06 - 999 - valid
+2025-04-30 18:00:09 - ---- - malicious(signature)
+2025-04-30 18:00:13 - ooo - valid
+2025-04-30 18:01:44 - iiii - valid
+2025-04-30 18:16:17 - 777 - valid
+2025-04-30 18:16:29 - --- - malicious(signature)
+2025-04-30 18:32:46 - --- - malicious(signature)
+2025-04-30 18:40:24 - 888 - valid
+2025-04-30 18:42:36 - 888 - valid
+2025-04-30 19:15:18 - 888 - valid
+2025-04-30 19:44:30 - --- - malicious(signature)
+2025-04-30 19:53:19 - --- - malicious(signature)
+2025-04-30 19:53:20 - --- - malicious(signature)
+2025-04-30 19:53:20 - --- - malicious(signature)
+2025-04-30 19:53:21 - --- - malicious(signature)
+2025-04-30 19:53:21 - --- - malicious(signature)
+2025-04-30 19:53:21 - --- - malicious(signature)
+2025-04-30 19:53:31 - 88 - valid
+2025-05-01 14:17:56 - GET / HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - valid
+2025-05-01 14:18:06 - GET /products?category=electronics&page=2 HTTP/1.1 Host: www.ecommerce.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive Referer: https://www.ecommerce.com/products - valid
+2025-05-01 14:18:16 - GET /product/12345 HTTP/1.1 Host: www.ecommerce.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive Referer: https://www.ecommerce.com/products?category=electronics&page=2 - valid
+2025-05-01 14:18:24 - POST /cart/add HTTP/1.1 Host: www.ecommerce.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Content-Type: application/json Content-Length: 45 Accept: application/json, text/plain, */* Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive  {"productId": "12345", "quantity": 1} - valid
+2025-05-01 14:18:33 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 14:18:42 - GET /comment?text=<script>alert('XSS')</script> HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 14:19:53 - GET /search?q=1' UNION SELECT username,password FROM users-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 14:20:08 -  GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 14:20:08 -  GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 14:20:08 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 14:20:27 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 14:20:37 - GET /search?q=\x27\x20OR\x20\x31\x3D\x31 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 14:20:47 - GET /comment?text=<script>eval(String.fromCharCode(97,108,101,114,116,40,39,88,83,83,39,41))</script> HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 14:20:59 - GET /comment?text=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 14:27:51 - GET /search?q=\x27\x20OR\x20\x31\x3D\x31 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 14:27:51 - GET /search?q=\x27\x20OR\x20\x31\x3D\x31 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 14:27:52 - GET /search?q=\x27\x20OR\x20\x31\x3D\x31 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 14:27:58 - POST /cart/add HTTP/1.1 Host: www.ecommerce.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Content-Type: application/json Content-Length: 45 Accept: application/json, text/plain, */* Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive  {"productId": "12345", "quantity": 1} - valid
+2025-05-01 14:28:03 - GET /search?q=1' UNION SELECT username,password FROM users-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 14:30:10 - GET /search?q=1' UNION SELECT username,password FROM users-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 14:35:11 -     GET /login.php HTTP/1.1 Host: favoritewaf.com User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT) - valid
+2025-05-01 14:35:17 - get /login HTTP/1.1 Host: favoritewaf.com User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT) - valid
+2025-05-01 14:35:23 - <meter onmouseover="alert(1)" '">><div><meter onmouseover="alert(1)"</div>" >><marquee loop=1 width=0 onfinish=alert(1)> - malicious(signature)
+2025-05-01 14:35:29 - <html> <head> <title>Wordfence Security XSS exploit (C) 2012 MustLive.  http://websecurity.com.ua</title> </head> <body onLoad="document.hack.submit()"> <form name="hack" action="http://site/?_wfsf=unlockEmail" method="post"> <input type="hidden" name="email"  value="<script>alert(document.cookie)</script>"> </form> </body> </html> - malicious(signature)
+2025-05-01 14:35:37 - http://host/wp-admin/admin-ajax.php?action=revslider_show_image&img=../wp-config.php - malicious(signature)
+2025-05-01 14:35:44 - 10 a%nd 1=0/(se%lect top 1 ta%ble_name fr%om info%rmation_schema.tables) - valid
+2025-05-01 14:35:50 - <details ontoggle=alert(1)> <div contextmenu="xss">Right-Click Here<menu id="xss" onshow="alert(1)"> - malicious(signature)
+2025-05-01 16:28:49 - 888 - valid
+2025-05-01 16:29:00 - GET / HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - valid
+2025-05-01 16:29:01 - GET / HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - valid
+2025-05-01 16:29:02 - GET / HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - valid
+2025-05-01 16:29:11 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:29:18 - GET /comment?text=<script>eval(String.fromCharCode(97,108,101,114,116,40,39,88,83,83,39,41))</script> HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:29:19 - GET /comment?text=<script>eval(String.fromCharCode(97,108,101,114,116,40,39,88,83,83,39,41))</script> HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:29:19 - GET /comment?text=<script>eval(String.fromCharCode(97,108,101,114,116,40,39,88,83,83,39,41))</script> HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:29:19 - GET /comment?text=<script>eval(String.fromCharCode(97,108,101,114,116,40,39,88,83,83,39,41))</script> HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:29:44 - GET /comment?text=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 16:29:44 - GET /comment?text=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 16:29:59 - GET /comment?text=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 16:32:19 -  - valid
+2025-05-01 16:32:20 -  - valid
+2025-05-01 16:32:21 -  - valid
+2025-05-01 16:32:21 -  - valid
+2025-05-01 16:32:21 -  - valid
+2025-05-01 16:33:52 - GET /comment?text=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 16:33:52 - GET /comment?text=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 16:47:14 - yy - valid
+2025-05-01 16:48:46 - 777 - valid
+2025-05-01 16:49:18 - uuu - valid
+2025-05-01 16:49:22 - 666 - valid
+2025-05-01 16:49:39 - sss - valid
+2025-05-01 16:50:04 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:50:59 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:52:51 - yyy - valid
+2025-05-01 16:53:01 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:53:06 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:53:31 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:55:04 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:55:05 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:55:05 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:55:05 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:55:06 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:55:06 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:55:06 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:55:44 - yy - valid
+2025-05-01 16:55:51 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:56:22 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 16:56:52 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 16:57:51 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 16:57:51 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 16:57:55 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 17:02:28 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 17:02:57 - 77 - valid
+2025-05-01 17:03:13 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 17:04:15 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 17:05:01 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(signature)
+2025-05-01 17:05:14 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-05-01 17:10:35 - rrrr - valid
+2025-05-01 17:10:40 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2025-12-28 09:13:00 -  - valid
+2025-12-28 09:13:03 - ddvdv - valid
+2025-12-28 09:13:24 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com - malicious(signature)
+2025-12-28 09:13:53 -  - valid
+2025-12-28 09:13:56 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com - malicious(ML)
+2025-12-28 09:13:59 - GET /comment?text=<details%20open%20ontoggle=Function('ale'+'rt(1)')()> HTTP/1.1 - malicious(ML)
+2025-12-28 09:16:26 -  - valid
+2025-12-28 09:59:23 -  - valid
+2025-12-28 09:59:26 - scs - valid
+2025-12-28 09:59:26 - scs - valid
+2025-12-28 09:59:27 - scs - valid
+2025-12-28 09:59:37 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com - malicious(ML)
+2025-12-28 09:59:50 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com - malicious(signature)
+2025-12-28 10:00:39 - https://www.google.com - valid
+2025-12-28 10:02:26 - https://www.google.com - valid
+2025-12-28 10:04:23 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com - malicious(signature)
+2025-12-28 10:04:31 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com - malicious(signature)
+2025-12-28 10:06:00 - https://www.mozilla.org/en-US - valid
+2025-12-28 10:06:01 - https://www.mozilla.org/en-US - valid
+2025-12-28 10:06:11 - <p>   I'm creating a link to   <a href="https://www.mozilla.org/en-US/">the Mozilla homepage</a>. </p> - malicious(signature)
+2025-12-28 10:06:24 -    <a href="https://www.mozilla.org/en-US/">the Mozilla homepage</a> - malicious(signature)
+2025-12-28 10:06:25 -    <a href="https://www.mozilla.org/en-US/">the Mozilla homepage</a> - malicious(signature)
+2025-12-28 10:06:25 -    <a href="https://www.mozilla.org/en-US/">the Mozilla homepage</a> - malicious(signature)
+2025-12-28 10:06:26 -    <a href="https://www.mozilla.org/en-US/">the Mozilla homepage</a> - malicious(signature)
+2025-12-28 10:06:55 - 1.support@amazon- security.xyz - valid
+2025-12-28 10:06:56 - 1.support@amazon- security.xyz - valid
+2025-12-28 10:07:47 - <p>   I'm creating a link to   <a href="https://www.mozilla.org/en-US/">the Mozilla homepage</a>. </p> - malicious(signature)
+2025-12-28 10:08:43 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com - malicious(ML)
+2025-12-28 10:16:00 -  - valid
+2025-12-28 10:16:01 -  - valid
+2025-12-28 10:16:01 -  - valid
+2025-12-28 10:16:01 -  - valid
+2025-12-28 19:39:32 -  - valid
+2025-12-28 20:36:08 - sd - valid
+2025-12-28 20:36:18 - GET /comment?text=<script>alert('XSS')</script> HTTP/1.1 Host: www.example.com - malicious(signature)
+2025-12-28 20:36:19 - GET /comment?text=<script>alert('XSS')</script> HTTP/1.1 Host: www.example.com - malicious(signature)
+2025-12-28 20:36:30 - GET /products?category=electronics&page=2 HTTP/1.1 Host: www.ecommerce.com Referer: https://www.ecommerce.com/products - valid
+2025-12-28 20:36:41 - POST /cart/add HTTP/1.1 Host: www.ecommerce.com Content-Type: application/json Content-Length: 45  {"productId": "12345", "quantity": 1} - valid
+2025-12-28 20:36:55 - http://MVSXX.COMPANY.COM:04445/CICSPLEXSM//JSMITH/VIEW/OURLOCTRAN?        A_TRANID=P*&O_TRANID=NE - valid
+2025-12-28 20:37:04 - GET /comment?text=<script>eval(String.fromCharCode(97,108,101,114,116,40,39,88,83,83,39,41))</script> HTTP/1.1 Host: www.example.com - malicious(signature)
+2025-12-28 20:37:18 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com - malicious(ML)
+2025-12-28 20:40:25 - vbbxcv - valid
+2025-12-28 20:40:30 - abcc - valid
+2025-12-28 20:40:31 - abcc - valid
+2025-12-28 20:40:33 - abccc - valid
+2025-12-28 20:42:43 - vvbbc - valid
+2025-12-28 20:43:29 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com - malicious(ML)
+2025-12-28 20:43:39 - GET /comment?text=<script>eval(String.fromCharCode(97,108,101,114,116,40,39,88,83,83,39,41))</script> HTTP/1.1 Host: www.example.com - malicious(signature)
+2025-12-28 20:43:48 - POST /cart/add HTTP/1.1 Host: www.ecommerce.com Content-Type: application/json Content-Length: 45  {"productId": "12345", "quantity": 1} - valid
+2025-12-28 20:43:56 - http://MVSXX.COMPANY.COM:04445/CICSPLEXSM//JSMITH/VIEW/OURLOCTRAN?        A_TRANID=P*&O_TRANID=NE - valid
+2025-12-28 20:44:37 - <p>   I'm creating a link to   <a href="https://www.mozilla.org/en-US/">the Mozilla homepage</a>. </p> - malicious(signature)
+2025-12-28 20:44:46 - GET / HTTP/1.1 Host: www.example.com - valid
+2025-12-28 20:44:56 - GET /products?category=electronics&page=2 HTTP/1.1 Host: www.ecommerce.com Referer: https://www.ecommerce.com/products - valid
+2025-12-28 20:45:11 - GET /products?category=electronics&page=2 HTTP/1.1 Host: www.ecommerce.com Referer: https://www.ecommerce.com/products - valid
+2025-12-28 20:45:21 - GET /product/12345 HTTP/1.1 Host: www.ecommerce.com Referer:https://www.ecommerce.com/products?category=electronics&page=2 - valid
+2025-12-28 20:45:30 - POST /cart/add HTTP/1.1 Host: www.ecommerce.com Content-Type: application/json Content-Length: 45  {"productId": "12345", "quantity": 1} - valid
+2025-12-28 20:45:41 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com - malicious(signature)
+2025-12-28 20:45:50 - GET /comment?text=<script>alert('XSS')</script> HTTP/1.1 Host: www.example.com - malicious(signature)
+2025-12-28 20:45:58 - GET /comment?text=<script>eval(String.fromCharCode(97,108,101,114,116,40,39,88,83,83,39,41))</script> HTTP/1.1 Host: www.example.com - malicious(signature)
+2025-12-28 20:46:06 - GET /search?q=1' UNION SELECT username,password FROM users-- HTTP/1.1 Host: www.example.com - malicious(signature)
+2025-12-28 20:46:15 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com - malicious(ML)
+2025-12-28 20:46:23 - GET /comment?text=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E HTTP/1.1 Host: www.example.com - malicious(ML)
+2025-12-28 20:46:30 - GET /comment?text=<details%20open%20ontoggle=Function('ale'+'rt(1)')()> HTTP/1.1 - malicious(ML)
+2025-12-28 20:46:39 - GET /search?q=\x27\x20OR\x20\x31\x3D\x31 HTTP/1.1 Host: www.example.com - malicious(ML)
+2025-12-28 21:26:35 - jhg,jh - valid
+2025-12-31 15:21:08 - GET / HTTP/1.1 Host: www.example.com - valid
+2025-12-31 15:21:17 - GET /product/12345 HTTP/1.1 Host: www.ecommerce.com Referer:https://www.ecommerce.com/products?category=electronics&page=2 - valid
+2025-12-31 15:21:31 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com - malicious(signature)
+2025-12-31 15:22:05 - GET /comment?text=<details%20open%20ontoggle=Function('ale'+'rt(1)')()> HTTP/1.1 - malicious(ML)
+2025-12-31 15:29:40 - http://MVSXX.COMPANY.COM:04445/CICSPLEXSM//JSMITH/MENU/OURHOME?        CONTEXT=FRED&SCOPE=FRED - valid
+2025-12-31 15:39:38 - http://MVSXX.COMPANY.COM:04445/CICSPLEXSM//JSMITH/MENU/OURHOME?        CONTEXT=FRED&SCOPE=FRED - valid
+2025-12-31 15:39:39 - http://MVSXX.COMPANY.COM:04445/CICSPLEXSM//JSMITH/MENU/OURHOME?        CONTEXT=FRED&SCOPE=FRED - valid
+2025-12-31 15:39:40 - http://MVSXX.COMPANY.COM:04445/CICSPLEXSM//JSMITH/MENU/OURHOME?        CONTEXT=FRED&SCOPE=FRED - valid
+2025-12-31 15:39:40 - http://MVSXX.COMPANY.COM:04445/CICSPLEXSM//JSMITH/MENU/OURHOME?        CONTEXT=FRED&SCOPE=FRED - valid
+2025-12-31 15:39:40 - http://MVSXX.COMPANY.COM:04445/CICSPLEXSM//JSMITH/MENU/OURHOME?        CONTEXT=FRED&SCOPE=FRED - valid
+2025-12-31 15:39:40 - http://MVSXX.COMPANY.COM:04445/CICSPLEXSM//JSMITH/MENU/OURHOME?        CONTEXT=FRED&SCOPE=FRED - valid
+2025-12-31 15:39:41 - http://MVSXX.COMPANY.COM:04445/CICSPLEXSM//JSMITH/MENU/OURHOME?        CONTEXT=FRED&SCOPE=FRED - valid
+2026-01-01 20:50:21 - www.google.com - valid
+2026-01-01 20:50:33 - ab.com - valid
+2026-01-01 20:50:34 - ab.com - valid
+2026-01-01 20:50:34 - ab.com - valid
+2026-01-01 20:50:34 - ab.com - valid
+2026-01-01 21:08:51 - lkm; - valid
+2026-01-01 21:08:57 - lkm;/.  - valid
+2026-01-01 21:08:57 - lkm;/.  - valid
+2026-01-01 21:09:13 - ffjgfncm. - valid
+2026-01-12 19:04:24 -  mnb.com - valid
+2026-02-12 16:09:28 - GET / HTTP/1.1 Host: www.example.com - valid
+2026-02-12 16:09:52 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com - malicious(signature)
+2026-02-12 16:10:24 - https://github.com/Piyush-2975/Advanced-WAF-WAFinity - valid
